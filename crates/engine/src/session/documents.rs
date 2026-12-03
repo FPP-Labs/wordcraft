@@ -498,6 +498,9 @@ impl Session {
     /// and applying any pending Markdown Source text first.
     fn add(&mut self, mut doc: Document, untitled: u32) -> u64 {
         crate::cmd::md_source::apply(self);
+        if let Err(e) = self.detect_document_language(&mut doc) {
+            log::warn!("proofing language on open: {e}");
+        }
         doc.ensure_nonempty();
         let mut view = self.view.clone();
         view.outline.collapsed.clear();

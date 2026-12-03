@@ -468,6 +468,7 @@ pub fn insert_as_is(s: &mut Session, mut frag: Fragment) -> Result<(), CmdError>
         }
     }
     let before_props = track.then(|| s.doc.para_at(&at).map(|p| p.props.clone())).flatten();
+    s.detect_pasted_text_boxes(&mut frag)?;
     let end = s.doc.insert_fragment(&at, &frag)?;
     if track && let Some(before) = before_props {
         crate::cmd::fmt_revisions::record_para_props(s, at.story, &at.path, &before)?;
@@ -486,6 +487,7 @@ pub fn insert_as_is(s: &mut Session, mut frag: Fragment) -> Result<(), CmdError>
             }
         }
     }
+    s.detect_pasted_language(&at, &end)?;
     s.sel = Selection::caret(end);
     Ok(())
 }

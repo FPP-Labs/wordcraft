@@ -530,3 +530,16 @@ fn an_overwrite_inside_a_spanning_row_control_preserves_the_row() {
     assert_eq!(table.rows[0].controls.open[0].lock, ControlLock::SdtContentLocked);
     assert_eq!(table.rows[2].controls.close, 1);
 }
+
+#[test]
+fn pasted_cells_use_destination_proofing_and_undo_together() {
+    let mut s = dest(1, 1);
+    s.prefs.default_language = Some("ru-RU".into());
+    let before = s.doc.clone();
+    copy(&mut s, table("слово", 1, 1));
+    paste(&mut s);
+    let p = t0(&s).rows[1].cells[1].blocks[0].as_para().unwrap();
+    assert_eq!(p.props_of_char(0).lang.as_deref(), Some("ru-RU"));
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.doc, before);
+}

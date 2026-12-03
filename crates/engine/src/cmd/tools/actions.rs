@@ -42,6 +42,7 @@ pub(super) fn language(s: &mut Session, v: &Value) -> CmdResult {
     };
     let no_proof = p::bool(v, "noProof");
     let detect = p::bool(v, "detect");
+    let enabling_detection = detect == Some(true) && !s.prefs.detect_language;
     if let Some(d) = detect {
         s.prefs.detect_language = d;
     }
@@ -59,6 +60,9 @@ pub(super) fn language(s: &mut Session, v: &Value) -> CmdResult {
         (None, None, None) => Some("en-US".to_string()),
         (l, ..) => l,
     };
+    if detect == Some(true) && lang.is_none() && no_proof.is_none() {
+        s.detect_current_language()?;
+    }
     if lang.is_none() && no_proof.is_none() {
         return Ok(json!({"detect": s.prefs.detect_language}));
     }
@@ -86,6 +90,9 @@ pub(super) fn language(s: &mut Session, v: &Value) -> CmdResult {
     };
     if p::bool(v, "default") == Some(true) {
         s.prefs.default_language = lang;
+    }
+    if enabling_detection {
+        s.detect_current_language()?;
     }
     Ok(result)
 }

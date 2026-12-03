@@ -209,6 +209,7 @@ fn apply_plan(s: &mut Session, src: &Table, story: StoryRef, tp: &Path, row0: us
         Plan::InsertRows => insert_source_rows(t, src, row0),
         Plan::Overwrite => overwrite_cells(t, src, row0, col0),
     };
+    s.detect_pasted_cells(src, story, tp, first)?;
     super::table::touch_cells(s, tp)?;
     let mut path = tp.0.clone();
     path.extend([first.0 as u32, first.1 as u32, 0]);
