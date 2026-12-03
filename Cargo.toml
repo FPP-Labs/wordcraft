@@ -198,3 +198,7 @@ egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "07c20531
 egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
 winit = { git = "https://github.com/storytold/winit.git", rev = "0dfcec0eb62fda5904137a63a6dd0c3d83295f45" }
 
+# Integration preview for storytold/craft-libs#5195. Drop this patch after repinning
+# the whole workspace to the merged craft-libs main revision.
+[patch."https://github.com/storytold/craft-libs"]
+craft-proof = { git = "https://github.com/FPP-Labs/craft-libs", rev = "9370d6dfa77f8ce5f92ebb34dfab9cb5a3604ee9" }

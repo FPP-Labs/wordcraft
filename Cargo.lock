@@ -1967,12 +1967,13 @@ dependencies = [
 [[package]]
 name = "craft-proof"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=d73e274a01408ef433a291a667e6014937d72165#d73e274a01408ef433a291a667e6014937d72165"
+source = "git+https://github.com/FPP-Labs/craft-libs?rev=9370d6dfa77f8ce5f92ebb34dfab9cb5a3604ee9#9370d6dfa77f8ce5f92ebb34dfab9cb5a3604ee9"
 dependencies = [
  "log",
  "miniz_oxide 0.9.1",
  "toml",
  "unicode-normalization",
+ "unicode-script",
 ]
 
 [[package]]
